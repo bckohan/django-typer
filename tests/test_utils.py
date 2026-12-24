@@ -380,3 +380,36 @@ def test_manage_script_setting_help_usage():
     assert retcode == 0, stderr
     assert "Usage: mycli basic" in stdout
     assert "manage.py" not in stdout
+
+
+def test_is_method():
+    from django_typer.utils import is_method
+
+    def plain_func(a, b): ...
+
+    def method_func(self, a): ...
+
+    def no_arg_func(): ...
+
+    class Sample:
+        def instance_method(self, a): ...
+
+        def no_extra_arg_method(self): ...
+
+        @staticmethod
+        def static_method(a): ...
+
+    sample = Sample()
+
+    assert is_method(plain_func) is False
+    assert is_method(method_func) is True
+    assert is_method(no_arg_func) is False
+    assert is_method(Sample.instance_method) is True
+    assert is_method(sample.instance_method) is True
+    assert is_method(sample.no_extra_arg_method) is True
+    assert is_method(Sample.static_method) is False
+    assert is_method(sample.static_method) is False
+    assert is_method(["self", "x"]) is True
+    assert is_method(["x"]) is False
+    assert is_method([]) is None
+    assert is_method(None) is None

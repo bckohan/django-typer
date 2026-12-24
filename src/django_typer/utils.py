@@ -244,11 +244,9 @@ def is_method(
     :return: True if the function should be considered a method, False if not and None
         if undetermined.
     """
-    # ##############
-    # Remove when python 3.9 support is dropped
-    func_or_params = getattr(func_or_params, "__func__", func_or_params)
-    ##############
     if func_or_params:
+        if isinstance(func_or_params, MethodType):
+            return True
         params = (
             list(inspect.signature(func_or_params).parameters)
             if callable(func_or_params)
@@ -256,7 +254,7 @@ def is_method(
         )
         if params:
             return params[0] == "self"
-        return isinstance(func_or_params, MethodType)
+        return False
     return None
 
 
