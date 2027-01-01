@@ -542,27 +542,29 @@ def _parser_label(param: CoreTyperOption | CoreTyperArgument) -> str | None:
     that label for parameters that have a named parser, otherwise None.
 
     The name is the parser's ``__name__``, or its ``name`` attribute (the deprecated
-    ``ParamType`` convention). Choice and fixed length tuple parameters, and parsers
-    without a usable name (lambdas), keep Typer_'s label.
+    ``ParamType`` convention). Choice and fixed length tuple parameters (including
+    collections of them), and parsers without a usable name (lambdas), keep Typer_'s
+    label.
     """
     descriptor = param.type_descriptor
     parser = descriptor.parameter_info.parser
-    # The descriptor's own test for this was renamed in Typer 0.31, which also added
-    # set, frozenset and tuple[T, ...] to the collections (previously only list).
-    is_collection = param.multiple or param.nargs == -1
     if (
         parser is None
         or descriptor.is_choice
-        or (descriptor.is_tuple and not is_collection)
+        # None for tuple[T, ...], which is a collection
+        or descriptor.tuple_arity is not None
     ):
         return None
     name = getattr(parser, "__name__", None) or getattr(parser, "name", None)
     if not (name and isinstance(name, str)) or not name.isprintable() or "<" in name:
         return None
-    if is_collection:
-        if descriptor.is_tuple:
+    # Typer's releases disagree on the descriptor properties for collections, so go by
+    # how the parameter was built and its annotation
+    if param.multiple or param.nargs == -1:
+        origin: t.Any = t.get_origin(descriptor.annotation)
+        if origin is tuple:
             name = f"{name}, ..."
-        name = f"{t.get_origin(descriptor.annotation).__name__}[{name}]"
+        name = f"{origin.__name__}[{name}]"
     return f"<{name}>"
 
 

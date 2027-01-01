@@ -7,11 +7,12 @@ Change Log
 v4.4.0 (2026-12-31)
 ===================
 
-* Support Typer_ 0.30 and 0.31.
+* Support Typer_ 0.30, 0.31 and 0.32.
 * Parameters with a named ``parser`` are labeled with the parser's name in help for the
   collection types Typer_ 0.31 added support for, e.g. ``<set[name]>``,
-  ``<frozenset[name]>`` and ``<tuple[name, ...]>``.
-* With Typer_ 0.31 values passed by name to :func:`~django.core.management.call_command` for
+  ``<frozenset[name]>`` and ``<tuple[name, ...]>``. Collections of fixed length tuples, which
+  Typer_ 0.32 supports as options, keep Typer_'s label, e.g. ``<list[tuple[str,str]]>``.
+* With Typer_ 0.31+ values passed by name to :func:`~django.core.management.call_command` for
   list parameters reach the command unchanged. Earlier versions of Typer_ converted other
   sequences (e.g. tuples) to lists, and empty ones to ``None`` when the parameter's default
   was ``None``. Values parsed from the command line are not affected.
