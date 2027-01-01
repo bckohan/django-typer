@@ -128,6 +128,25 @@ class TestParserTypeLabels(TestCase):
         for param in params:
             self.assertIsInstance(param, (DTOption, DTArgument))
 
+    @pytest.mark.skipif(
+        tuple(int(part) for part in typer.__version__.split(".")[:2]) < (0, 31),
+        reason="Typer supports collections other than lists as of 0.31",
+    )
+    def test_variadic_labels(self):
+        stdout, stderr, retcode = run_command(
+            "parser_labels_variadic", "--no-color", "--help"
+        )
+        self.assertEqual(retcode, 0, stderr)
+        self.assertRegex(stdout, r"names\.*\s+<tuple\[named, \.\.\.\]>")
+        self.assertRegex(stdout, r"--uniques\s+<set\[named\]>")
+        self.assertRegex(stdout, r"--frozen\s+<frozenset\[named\]>")
+        self.assertEqual(
+            call_command(
+                "parser_labels_variadic", "a", "b", "--uniques", "c", "--frozen", "d"
+            ),
+            repr((("A", "B"), {"C"}, frozenset({"D"}))),
+        )
+
     def test_only_typer_params_are_switched(self):
         from django_typer.management import _use_dt_params
 
