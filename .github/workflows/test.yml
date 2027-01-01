@@ -106,7 +106,7 @@ jobs:
         uses: mxschmitt/action-tmate@35b54afac29c97fb54faba5b513f8fbd1882f113
         timeout-minutes: 60
       - name: Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
           enable-cache: false
       - name: Setup Just
@@ -177,9 +177,9 @@ jobs:
         uses: mxschmitt/action-tmate@35b54afac29c97fb54faba5b513f8fbd1882f113
       - name: install-vim-windows
         if: ${{ github.event.inputs.debug == 'true' }}
-        uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7
+        uses: rhysd/action-setup-vim@6bdd3f21930f4d3603cae241f2addd0df566dad8
       - name: Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
           enable-cache: false
       - name: Setup Just
@@ -250,7 +250,7 @@ jobs:
         if: ${{ github.event.inputs.debug == 'true' }}
         uses: mxschmitt/action-tmate@35b54afac29c97fb54faba5b513f8fbd1882f113
       - name: Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
           enable-cache: false
       - name: Setup Just
@@ -329,7 +329,7 @@ jobs:
         if: ${{ github.event.inputs.debug == 'true' }}
         uses: mxschmitt/action-tmate@35b54afac29c97fb54faba5b513f8fbd1882f113
       - name: Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
           enable-cache: false
       - name: Setup Just
@@ -398,7 +398,7 @@ jobs:
         if: ${{ github.event.inputs.debug == 'true' }}
         uses: mxschmitt/action-tmate@35b54afac29c97fb54faba5b513f8fbd1882f113
       - name: Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
           enable-cache: false
       - name: Setup Just
@@ -475,7 +475,7 @@ jobs:
         if: ${{ github.event.inputs.debug == 'true' }}
         uses: mxschmitt/action-tmate@35b54afac29c97fb54faba5b513f8fbd1882f113
       - name: Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
           enable-cache: false
       - name: Setup Just
@@ -553,7 +553,7 @@ jobs:
         if: ${{ github.event.inputs.debug == 'true' }}
         uses: mxschmitt/action-tmate@35b54afac29c97fb54faba5b513f8fbd1882f113
       - name: Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
           enable-cache: false
       - name: Setup Just
@@ -635,7 +635,7 @@ jobs:
         if: ${{ github.event.inputs.debug == 'true' }}
         uses: mxschmitt/action-tmate@35b54afac29c97fb54faba5b513f8fbd1882f113
       - name: Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
           enable-cache: false
       - name: Setup Just
@@ -707,7 +707,7 @@ jobs:
         if: ${{ github.event.inputs.debug == 'true' }}
         uses: mxschmitt/action-tmate@35b54afac29c97fb54faba5b513f8fbd1882f113
       - name: Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
           enable-cache: false
       - name: Setup Just
@@ -781,7 +781,7 @@ jobs:
           allow-prereleases: true
       - name: install-vim-windows
         if: ${{ github.event.inputs.debug == 'true' }}
-        uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7
+        uses: rhysd/action-setup-vim@6bdd3f21930f4d3603cae241f2addd0df566dad8
       - name: setup-ssh-debug
         if: ${{ github.event.inputs.debug == 'true' }}
         uses: mxschmitt/action-tmate@35b54afac29c97fb54faba5b513f8fbd1882f113
@@ -789,7 +789,7 @@ jobs:
         run: echo "C:\Users\runneradmin\.local\bin" >> $env:GITHUB_PATH
         shell: powershell
       - name: Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
           enable-cache: false
       - name: Setup Just
@@ -864,7 +864,7 @@ jobs:
           allow-prereleases: true
       - name: install-vim-windows
         if: ${{ github.event.inputs.debug == 'true' }}
-        uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7
+        uses: rhysd/action-setup-vim@6bdd3f21930f4d3603cae241f2addd0df566dad8
       - name: setup-ssh-debug
         if: ${{ github.event.inputs.debug == 'true' }}
         uses: mxschmitt/action-tmate@35b54afac29c97fb54faba5b513f8fbd1882f113
@@ -872,7 +872,7 @@ jobs:
         run: echo "C:\Users\runneradmin\.local\bin" >> $env:GITHUB_PATH
         shell: pwsh
       - name: Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
           enable-cache: false
       - name: Setup Just
@@ -940,7 +940,7 @@ jobs:
         with:
           python-version: 3.14
       - name: Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
           enable-cache: false
       - name: Setup Just
