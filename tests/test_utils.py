@@ -399,6 +399,9 @@ def test_is_method():
         @staticmethod
         def static_method(a): ...
 
+        @classmethod
+        def class_method(cls, a): ...
+
     sample = Sample()
 
     assert is_method(plain_func) is False
@@ -409,6 +412,8 @@ def test_is_method():
     assert is_method(sample.no_extra_arg_method) is True
     assert is_method(Sample.static_method) is False
     assert is_method(sample.static_method) is False
+    assert is_method(Sample.class_method) is False
+    assert is_method(sample.class_method) is False
     assert is_method(["self", "x"]) is True
     assert is_method(["x"]) is False
     assert is_method([]) is None
