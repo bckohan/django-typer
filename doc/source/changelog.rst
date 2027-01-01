@@ -7,7 +7,7 @@ Change Log
 v4.4.0 (2026-12-31)
 ===================
 
-* Support Typer_ 0.30, 0.31 and 0.32.
+* Support Typer_ 0.30-0.35
 * Parameters with a named ``parser`` are labeled with the parser's name in help for the
   collection types Typer_ 0.31 added support for, e.g. ``<set[name]>``,
   ``<frozenset[name]>`` and ``<tuple[name, ...]>``. Collections of fixed length tuples, which
